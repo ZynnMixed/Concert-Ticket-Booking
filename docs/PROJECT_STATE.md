@@ -13,6 +13,7 @@ Java console application that demonstrates:
 ## Current Status
 
 - CSC520 synchronization demo has been implemented.
+- Final review completed successfully.
 - Console flow now supports:
   - Welcome
   - Prediction question
@@ -28,6 +29,11 @@ Java console application that demonstrates:
   - Diana requests 3 seats
 - Unsafe simulation visibly demonstrates overbooking.
 - Safe simulation uses `ReentrantLock` and gives the expected final seats = 2.
+- `javac *.java` compiles successfully.
+- `java Main` runs both simulations.
+- `java Main unsafe` runs only the unsafe simulation.
+- `java Main safe` runs only the safe simulation.
+- Full demo completes well within 5 minutes.
 
 ## Next Step
 

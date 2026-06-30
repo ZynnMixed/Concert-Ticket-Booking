@@ -2,6 +2,7 @@ public class SimulationRunner {
 
     private static final int INITIAL_SEATS = 10;
     private static final int EXPECTED_SAFE_FINAL_SEATS = 2;
+    private static final int TOTAL_REQUESTED_SEATS = 14;
 
     private int unsafeFinalSeats;
     private int safeFinalSeats;
@@ -23,7 +24,7 @@ public class SimulationRunner {
             printComparison();
         }
 
-        printEnd();
+        printEnd(runUnsafe, runSafe);
     }
 
     private int runSimulation(boolean useMutex) throws InterruptedException {
@@ -111,10 +112,12 @@ public class SimulationRunner {
             System.out.println(ConsoleColor.GREEN +
                     "Integrity check: PASS - safe result matches expected final seats = 2" +
                     ConsoleColor.RESET + "\n");
-        } else if (!useMutex && finalSeats < EXPECTED_SAFE_FINAL_SEATS) {
+        } else if (!useMutex) {
             System.out.println(ConsoleColor.RED +
-                    "Integrity check: FAIL - overbooking happened because final seats dropped below 2" +
+                    "Integrity check: FAIL - unsafe run approved " + TOTAL_REQUESTED_SEATS +
+                    " requested seats for only " + INITIAL_SEATS + " starting seats" +
                     ConsoleColor.RESET + "\n");
+            System.out.println("Unsafe final count is unreliable because the seat updates also raced.\n");
         } else {
             System.out.println(ConsoleColor.RED +
                     "Integrity check: FAIL - result does not match the safe expected outcome" +
@@ -129,7 +132,13 @@ public class SimulationRunner {
         System.out.println("Expected safe final seats          : " + EXPECTED_SAFE_FINAL_SEATS + "\n");
     }
 
-    private void printEnd() {
-        System.out.println("End of demo: mutex lock gives mutual exclusion and keeps shared data consistent.");
+    private void printEnd(boolean runUnsafe, boolean runSafe) {
+        if (runUnsafe && runSafe) {
+            System.out.println("End of demo: mutex lock gives mutual exclusion and keeps shared data consistent.");
+        } else if (runSafe) {
+            System.out.println("End of safe demo: mutex lock keeps shared seat data consistent.");
+        } else {
+            System.out.println("End of unsafe demo: overbooking shows why synchronization is needed.");
+        }
     }
 }

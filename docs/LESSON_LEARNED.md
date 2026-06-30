@@ -43,3 +43,14 @@ Keep methods short and comments meaningful.
 
 Rule:
 Every important line should be easy to explain during presentation.
+
+## LL-005 - Unsafe Final Count Is Unreliable
+
+Problem:
+In the unsafe simulation, the final seat count can vary because the read, decision, and write operations all race.
+
+Resolution:
+Explain overbooking by showing that 14 requested seats were approved even though only 10 seats existed.
+
+Rule:
+For the unsafe demo, focus on approved bookings exceeding capacity, not only on whether the final count becomes negative.
