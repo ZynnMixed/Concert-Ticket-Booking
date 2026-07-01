@@ -1,8 +1,9 @@
 public class Main {
 
-    public static void main(String[] args) throws InterruptedException {
+    public static void main(String[] args) throws Exception {
         boolean runUnsafe = true;
         boolean runSafe = true;
+        boolean guidedMode = args.length == 0;
 
         if (args.length > 0) {
             if (args[0].equalsIgnoreCase("unsafe")) {
@@ -12,6 +13,6 @@ public class Main {
             }
         }
 
-        new SimulationRunner().run(runUnsafe, runSafe);
+        new SimulationRunner().run(runUnsafe, runSafe, guidedMode);
     }
 }

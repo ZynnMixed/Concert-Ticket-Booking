@@ -76,3 +76,50 @@ Use these classes:
 - Mutex lock
 - Mutual exclusion
 - Data consistency
+
+## Educational Terminology
+
+When presenting the system:
+
+- Use Operating Systems terminology first.
+- Use Java terminology only when explaining implementation.
+
+Presentation:
+Customer → Concurrent Process
+
+Implementation:
+Concurrent Process → Java Thread
+
+Always distinguish between the concept and the implementation.
+
+## Presentation Rule
+
+The presenter controls the pace.
+
+ENTER pauses are part of the teaching experience.
+
+Pause at major teaching moments and wait for ENTER.
+
+Do not pause after every line.
+
+Keep `java Main unsafe` and `java Main safe` as quick test modes without guided pauses.
+
+# Definition of Done
+
+The project is complete when:
+
+✓ Both simulations run correctly.
+
+✓ The presenter can control the entire demonstration using ENTER.
+
+✓ The audience is asked to predict before each important reveal.
+
+✓ The race condition is clearly visible.
+
+✓ The mutex solution clearly fixes the problem.
+
+✓ The entire demonstration fits within 10–15 minutes.
+
+✓ Every important code segment can be explained confidently.
+
+✓ No unnecessary features exist.
